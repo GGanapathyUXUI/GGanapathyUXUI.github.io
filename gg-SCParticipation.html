@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>Seat Chart - Participation</title>
+  
+<script type='text/javascript' src='https://poplar.hbs.edu/static/common/libs/jquery/1.6.4/jquery-1.6.4.js'></script>
+<script type='text/javascript' src="https://poplar.hbs.edu/static/common/js/mustache.js"></script>
+<link href="css/seatChart.css" type="text/css" rel="stylesheet">
+
+<style>
+.centerStudentImage {width:68px;margin:auto;}
+</style>
+
+
+<script type='text/javascript'>
+$(window).load(function(){
+
+	
+	//link to json file
+	$.getJSON("https://gganapathyuxui.github.io/seatChartCF.json", function(data) { 
+	
+	
+	var template = '<div id="outerContainer"><br><div class="heading1">{{courseName}} - {{sectionName}}</div><div id="classCardUrl" style="display:none">{{#classCard}}{{classCardUrl}}{{/classCard}}</div><div class="spacing"></div></div><table class="center" cellspacing="0" cellpadding="0"><tr><td><table cellspacing="0" cellpadding="0">{{#students}}{{#row}}<tr id="row">{{#seat}}<td><div id="{{status}}" class="{{seatNum}} border2">{{#firstName}}<div class="centerStudentImage"><div id="student{{prsnId}}" class="student"><div id="border4" class="{{scoreBorderStyle}} borderDefault"><div id="participation" {{#attendanceCodeVO}}class="fadeStyle"{{/attendanceCodeVO}}><image class="profileImage" src="{{#classCard}}{{imageUrlFull}}{{/classCard}}{{prsnId}}.jpg" width="60px" height="63px"/></div></div><div class="score {{scoreStyle}}">{{score}}</div><div class="absence">{{attendanceCodeVO}} </div><div class="coldcall" title="Student has been cold called" style="visibility:{{coldCallVO}}"></div><div class="notes{{notesPresent}}" title="Click to add notes"></div><div class="menu" title="Click for more options" studentId="{{prsnId}}" ><div id="email" style="display:none">{{email}}</div><div id="pronunciationAudioUrl" style="display:none">{{#classCard}}{{audioUrl}}{{/classCard}}{{prsnId}}.{{#classCard}}{{audioExt}}{{/classCard}}</div></div></div></div><div class="name" seatNum="{{seatNum}}">{{firstName}}</div>{{/firstName}}</div></td>{{/seat}}</tr>{{/row}}{{/students}}</table></td></tr></table>';
+	
+	
+	
+	
+   var html = Mustache.to_html(template, data); 
+    $('div#seatchartHtml').html(html);
+    
+    $('div#vacant').html('<div id="student" class="student"><div class="borderVacant"></div></div></div><div class="name"></div>');
+	
+	
+
+
+	
+   });	
+   
+
+});
+
+
+</script>
+
+
+</head>
+<body>
+<div id="outerContainer">
+<!-- Start Menu  -->
+<div class="menuBk">
+<ul id="pageMenu">
+<li class="floatLeft"><input class="button" type="submit" value="Go back"></li>
+<li><input class="button" type="submit" onclick="printSmallFormat()" value="Print (Small format)"></li>
+<li><input class="button" type="submit" onclick="printLargeFormat()" value="Print (Large format)"></li>
+</ul>
+</div>
+<!-- End Menu  -->
+<div id="seatchartHtml"></div>
+</div>
+
+
+
+
+</body>
+
+
+</html>
+
